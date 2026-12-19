@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Headset, MessageCircle, Paperclip, Send, X } from "lucide-react";
 import { BRAND } from "../config";
 
@@ -19,6 +19,7 @@ const nowTime = () =>
   new Date().toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" });
 
 export default function LiveChat() {
+  const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [unread, setUnread] = useState(2);
   const [typing, setTyping] = useState(false);
@@ -90,9 +91,9 @@ export default function LiveChat() {
           <motion.section
             className="chat-panel"
             aria-label="Sanara front desk live chat"
-            initial={{ opacity: 0, y: 24, scale: 0.96 }}
+            initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.96 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 24, scale: 0.96 }}
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             style={{ transformOrigin: "bottom right" }}
           >

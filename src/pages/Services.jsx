@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import Reveal from "../components/Reveal";
 import { SERVICES } from "../data";
+import Img from "../components/Img";
 
 const ICONS = { Stethoscope, Sparkles, Sun, Baby, HeartPulse, Activity, Flower2, Eye, Brain, Bone };
 
@@ -105,7 +106,7 @@ export default function Services() {
                 <Reveal key={s.slug} delay={(i % 3) * 0.08}>
                   <article className="card svc-card" style={{ height: "100%" }}>
                     <div className="svc-card-img">
-                      <img src={s.image} alt={`${s.name} treatment room at Sanara clinic`} loading="lazy" />
+                      <Img src={s.image} alt={`${s.name} treatment room at Sanara clinic`} loading="lazy" />
                       <span className="svc-ic glass"><Icon size={23} /></span>
                     </div>
                     <div className="svc-card-body">

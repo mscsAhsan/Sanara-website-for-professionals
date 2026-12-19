@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { animate, useInView } from "framer-motion";
+import { animate } from "framer-motion";
 import {
   ArrowRight, Award, Baby, Bone, Brain, CalendarCheck, Check, ChevronDown, Clock,
   Eye, Flower2, HeartPulse, MapPin, Phone, Quote, ShieldCheck, Sparkles, Star,
@@ -10,7 +10,7 @@ import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
 import { BRAND } from "../config";
 import { STATS, INSURANCE, DOCTORS, SERVICES, TESTIMONIALS, FAQS, VARIANTS } from "../data";
-import "../styles/public.css";
+import Img from "../components/Img";
 
 const ICONS = { Stethoscope, Sparkles, Sun, Baby, HeartPulse, Activity, Flower2, Eye, Brain, Bone };
 
@@ -26,17 +26,51 @@ function Stars({ rating = 5, size = 16 }) {
 
 function Counter({ value, suffix }) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
   const [display, setDisplay] = useState(0);
   useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, value, {
-      duration: 1.8,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: (v) => setDisplay(Math.round(v)),
-    });
-    return () => controls.stop();
-  }, [inView, value]);
+    const el = ref.current;
+    if (!el) return;
+    let controls;
+    let started = false;
+    const start = () => {
+      if (started) return;
+      started = true;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        setDisplay(value);
+        return;
+      }
+      controls = animate(0, value, {
+        duration: 1.8,
+        ease: [0.22, 1, 0.36, 1],
+        onUpdate: (v) => setDisplay(Math.round(v)),
+      });
+    };
+    const inView = () => {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight && r.bottom > 0;
+    };
+    if (inView() || !("IntersectionObserver" in window)) {
+      start();
+      return () => controls && controls.stop();
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          start();
+          io.disconnect();
+        }
+      },
+      { threshold: 0 }
+    );
+    io.observe(el);
+    // Safety: never leave a stat sitting at 0 while it is on screen.
+    const safety = setTimeout(() => { if (inView()) start(); }, 1500);
+    return () => {
+      io.disconnect();
+      clearTimeout(safety);
+      if (controls) controls.stop();
+    };
+  }, [value]);
   return (
     <span ref={ref}>
       {display.toLocaleString()}{suffix}
@@ -50,7 +84,7 @@ function ServiceCard({ service, delay = 0 }) {
     <Reveal delay={delay}>
       <article className="card svc-card" style={{ height: "100%" }}>
         <div className="svc-card-img">
-          <img src={service.image} alt={`${service.name} at Sanara clinic`} loading="lazy" />
+          <Img src={service.image} alt={`${service.name} at Sanara clinic`} loading="lazy" />
           <span className="svc-ic glass"><Icon size={23} /></span>
         </div>
         <div className="svc-card-body">
@@ -120,7 +154,7 @@ export default function Home() {
               <div className="hero-proof">
                 <div className="avatar-stack" aria-hidden="true">
                   {TESTIMONIALS.map((t) => (
-                    <img key={t.name} src={t.image} alt="" loading="lazy" />
+                    <Img key={t.name} src={t.image} alt="" sizes="48px" />
                   ))}
                 </div>
                 <div>
@@ -133,11 +167,13 @@ export default function Home() {
             </Reveal>
 
             <Reveal className="hero-visual" delay={0.15}>
-              <img
+              <Img
                 className="hero-img"
                 src="/images/hero.jpg"
                 alt="A Sanara doctor welcoming a patient in a bright, modern clinic"
-                loading="lazy"
+                loading="eager"
+                fetchPriority="high"
+                sizes="(max-width: 980px) 92vw, 580px"
               />
               <div className="float-card glass fc-a">
                 <span className="fc-icon fc-mint"><Clock size={21} /></span>
@@ -196,8 +232,8 @@ export default function Home() {
         <div className="container">
           <div className="split">
             <Reveal>
-              <img
-                className="split-img"
+              <Img
+                className="split-img" sizes="(max-width: 980px) 92vw, 580px"
                 src="/images/why-nurse.jpg"
                 alt="A Sanara nurse preparing a treatment room with care"
                 loading="lazy"
@@ -263,7 +299,7 @@ export default function Home() {
               <div className="pub-stack">
                 {DOCTORS.slice(0, 3).map((d) => (
                   <Link key={d.slug} to={`/doctors/${d.slug}`} className="card mini-doc">
-                    <img src={d.image} alt={`Portrait of ${d.name}`} loading="lazy" />
+                    <Img src={d.image} alt={`Portrait of ${d.name}`} sizes="72px" />
                     <span className="grow">
                       <strong style={{ fontFamily: "var(--head)", display: "block" }}>{d.name}</strong>
                       <span className="muted" style={{ fontSize: ".9rem" }}>
@@ -279,8 +315,8 @@ export default function Home() {
               </Link>
             </Reveal>
             <Reveal delay={0.1}>
-              <img
-                className="split-img"
+              <Img
+                className="split-img" sizes="(max-width: 980px) 92vw, 580px"
                 src="/images/team.jpg"
                 alt="The Sanara clinical team standing together in the clinic"
                 loading="lazy"
@@ -302,7 +338,7 @@ export default function Home() {
           <div className="grid-2">
             <Reveal>
               <article className="card result-card" style={{ height: "100%" }}>
-                <img src="/images/result-skin.jpg" alt="Healthy, glowing skin after a Sanara dermatology program" loading="lazy" />
+                <Img src="/images/result-skin.jpg" alt="Healthy, glowing skin after a Sanara dermatology program" loading="lazy" />
                 <div className="rc-body">
                   <span className="chip">Dermatology</span>
                   <h3 className="h3" style={{ margin: "14px 0 8px" }}>Skin that tells a better story</h3>
@@ -318,7 +354,7 @@ export default function Home() {
             </Reveal>
             <Reveal delay={0.1}>
               <article className="card result-card" style={{ height: "100%" }}>
-                <img src="/images/result-smile.jpg" alt="A confident, natural smile after Sanara dental treatment" loading="lazy" />
+                <Img src="/images/result-smile.jpg" alt="A confident, natural smile after Sanara dental treatment" loading="lazy" />
                 <div className="rc-body">
                   <span className="chip sand">Dental Care</span>
                   <h3 className="h3" style={{ margin: "14px 0 8px" }}>Smiles designed before we begin</h3>
@@ -355,7 +391,7 @@ export default function Home() {
                   </div>
                   <p>{t.text}</p>
                   <div className="testi-head">
-                    <img className="avatar lg" src={t.image} alt={`Portrait of ${t.name}`} loading="lazy" />
+                    <Img className="avatar lg" src={t.image} alt={`Portrait of ${t.name}`} loading="lazy" />
                     <div className="who">
                       <strong>{t.name}</strong>
                       <span>{t.service} patient</span>
@@ -436,7 +472,7 @@ export default function Home() {
               </div>
             </div>
             <div className="loc-img">
-              <img src="/images/facility-exterior.jpg" alt="The Sanara clinic building at 128 Wellness Avenue" loading="lazy" />
+              <Img src="/images/facility-exterior.jpg" alt="The Sanara clinic building at 128 Wellness Avenue" loading="lazy" />
             </div>
           </Reveal>
         </div>
@@ -455,7 +491,7 @@ export default function Home() {
             {VARIANTS.map((v, i) => (
               <Reveal key={v.title} delay={(i % 4) * 0.07}>
                 <figure style={{ margin: 0 }}>
-                  <img src={v.image} alt={`${v.title} using the Sanara care system`} loading="lazy" />
+                  <Img src={v.image} alt={`${v.title} using the Sanara care system`} loading="lazy" />
                   <figcaption className="glass">{v.title}</figcaption>
                 </figure>
               </Reveal>

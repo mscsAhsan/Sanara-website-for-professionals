@@ -129,3 +129,22 @@
   .chat-input{padding:10px}
   .bubble{max-width:88%}
 }
+
+/* ---------- mobile polish (after all base rules) ---------- */
+@media (max-width:980px){
+  .consult-hero,.consult-grid,.contact-split{gap:34px}
+}
+@media (max-width:620px){
+  /* 16px input stops iOS Safari auto-zooming on focus */
+  .msg-form input{font-size:16px}
+  .chat-close{width:40px;height:40px}
+  .chat-attach{width:44px;height:44px}
+  .quick-replies button{padding:10px 15px}
+  .avail-card{padding:20px}
+  .avail-top{flex-wrap:wrap}
+  .hist-row .hist-main{min-width:140px}
+  .doc-row{gap:10px}
+  .emergency-card{padding:20px}
+  .pick .pick-fee{font-size:.95rem}
+  .wait-row{font-size:.9rem}
+}

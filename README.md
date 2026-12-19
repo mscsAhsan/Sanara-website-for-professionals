@@ -58,7 +58,13 @@ Without keys the site still works: the chatbot replies with a friendly canned fa
 1. Brand, contact and hours: `src/config.js`
 2. Doctors, services, testimonials, FAQs, facilities: `src/data.js`
 3. Colors and typography tokens: top of `src/index.css`
-4. Images: `public/images/` (full-resolution photography, lazy-loaded)
+4. Images: `public/images/` (full-resolution JPGs plus generated WebP variants at 320/640/1024/1600w; the `Img` component serves the right size via srcset, hero eager, everything else lazy-loaded). If you swap a photo, regenerate its `-320/-640/-1024/-1600.webp` variants to match.
+
+## Performance notes
+
+- Routes are code-split with React.lazy and preloaded on idle, so first load is small and navigation is instant.
+- Page transitions are mount-only CSS animations; content never waits on an exit animation.
+- Glass blur is reduced on desktop and removed on mobile (near-solid surfaces) to keep scrolling smooth.
 5. Chatbot knowledge: `server/llm.js` system prompt
 
 ## Deploy

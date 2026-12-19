@@ -7,13 +7,14 @@ import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
 import { BRAND } from "../config";
 import { DOCTORS, FACILITIES, GALLERY } from "../data";
+import Img from "../components/Img";
 
 function DoctorCard({ doctor, delay = 0 }) {
   return (
     <Reveal delay={delay}>
       <article className="card doc-card" style={{ height: "100%" }}>
         <div className="doc-card-img">
-          <img src={doctor.image} alt={`Portrait of ${doctor.name}, ${doctor.specialty} specialist`} loading="lazy" />
+          <Img src={doctor.image} alt={`Portrait of ${doctor.name}, ${doctor.specialty} specialist`} loading="lazy" />
           <span className="badge green doc-avail">{doctor.availability}</span>
         </div>
         <div className="doc-card-body">
@@ -51,11 +52,12 @@ export default function About() {
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <img
+            <Img
               className="about-hero-img"
               src="/images/team.jpg"
               alt="The full Sanara team of doctors and nurses in the clinic lounge"
-              loading="lazy"
+              loading="eager"
+              sizes="(max-width: 620px) 92vw, 1180px"
             />
           </Reveal>
         </div>
@@ -94,8 +96,8 @@ export default function About() {
         <div className="container">
           <div className="split">
             <Reveal>
-              <img
-                className="split-img"
+              <Img
+                className="split-img" sizes="(max-width: 980px) 92vw, 580px"
                 src="/images/about-consult.jpg"
                 alt="A Sanara doctor in an unhurried consultation with a patient"
                 loading="lazy"
@@ -142,7 +144,7 @@ export default function About() {
             {FACILITIES.map((f, i) => (
               <Reveal key={f.title} delay={(i % 3) * 0.08}>
                 <article className="card fac-card" style={{ height: "100%" }}>
-                  <img src={f.image} alt={`${f.title} at the Sanara clinic`} loading="lazy" />
+                  <Img src={f.image} alt={`${f.title} at the Sanara clinic`} loading="lazy" />
                   <div className="fc-body">
                     <h3 className="h3">{f.title}</h3>
                     <p>{f.text}</p>
@@ -154,10 +156,10 @@ export default function About() {
 
           <div className="about-duo pub-mt">
             <Reveal>
-              <img src="/images/team-2.jpg" alt="Sanara specialists reviewing a care plan together" loading="lazy" />
+              <Img src="/images/team-2.jpg" alt="Sanara specialists reviewing a care plan together" loading="lazy" />
             </Reveal>
             <Reveal delay={0.1}>
-              <img src="/images/clinic-interior.jpg" alt="The calm, light-filled interior of the Sanara clinic" loading="lazy" />
+              <Img src="/images/clinic-interior.jpg" alt="The calm, light-filled interior of the Sanara clinic" loading="lazy" />
             </Reveal>
           </div>
         </div>
@@ -170,7 +172,7 @@ export default function About() {
             {GALLERY.map((g, i) => (
               <Reveal key={g.title} delay={(i % 4) * 0.07}>
                 <figure style={{ margin: 0 }}>
-                  <img src={g.image} alt={`${g.title} inside the Sanara clinic`} loading="lazy" />
+                  <Img src={g.image} alt={`${g.title} inside the Sanara clinic`} loading="lazy" />
                   <figcaption className="glass">{g.title}</figcaption>
                 </figure>
               </Reveal>

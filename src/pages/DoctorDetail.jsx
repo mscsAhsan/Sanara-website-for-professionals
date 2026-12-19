@@ -6,6 +6,7 @@ import {
 import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
 import { DOCTORS, SERVICES } from "../data";
+import Img from "../components/Img";
 
 function Stars({ rating = 5, size = 16 }) {
   return (
@@ -56,8 +57,9 @@ export default function DoctorDetail() {
 
         <div className="profile-hero">
           <Reveal>
-            <img
+            <Img
               className="profile-photo"
+              sizes="(max-width: 760px) 92vw, 340px"
               src={doctor.image}
               alt={`Portrait of ${doctor.name}, ${doctor.designation} at Sanara`}
               loading="lazy"
@@ -184,7 +186,7 @@ export default function DoctorDetail() {
               <Reveal key={d.slug} delay={i * 0.08}>
                 <article className="card doc-card" style={{ height: "100%" }}>
                   <div className="doc-card-img">
-                    <img src={d.image} alt={`Portrait of ${d.name}, ${d.specialty} specialist`} loading="lazy" />
+                    <Img src={d.image} alt={`Portrait of ${d.name}, ${d.specialty} specialist`} loading="lazy" />
                     <span className={`badge doc-avail ${d.availability.includes("today") ? "green" : "amber"}`}>
                       {d.availability}
                     </span>

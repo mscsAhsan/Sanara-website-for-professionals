@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   Activity, ArrowLeft, Bell, CalendarDays, CheckCircle2, CreditCard, Download,
   Droplets, FileText, HeartPulse, Home, Menu, MessageCircle, Mic, MicOff,
@@ -10,7 +10,7 @@ import {
 import { DOCTORS } from "../data";
 import { BRAND } from "../config";
 import Logo from "../components/Logo";
-import "../styles/dashboards.css";
+import Img from "../components/Img";
 
 const doc = (slug) => DOCTORS.find((d) => d.slug === slug) || DOCTORS[0];
 const PATIENT = { name: "Emma Wilson", first: "Emma", id: "SAN-10482", image: "/images/patient-2.jpg", plan: "Premium Family Plan" };
@@ -64,10 +64,11 @@ const NAV = [
 ];
 
 function Toast({ toast }) {
+  const reduceMotion = useReducedMotion();
   return (
     <AnimatePresence>
       {toast && (
-        <motion.div className="toast" role="status" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}>
+        <motion.div className="toast" role="status" initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}>
           <CheckCircle2 size={20} /><span>{toast}</span>
         </motion.div>
       )}
@@ -81,6 +82,7 @@ function StatusBadge({ status }) {
 }
 
 export default function PatientDashboard() {
+  const reduceMotion = useReducedMotion();
   const [view, setView] = useState("overview");
   const [sideOpen, setSideOpen] = useState(false);
   const [toast, setToast] = useState("");
@@ -167,8 +169,8 @@ export default function PatientDashboard() {
   const apptCard = (a, actions = true) => {
     const d = doc(a.doctor);
     return (
-      <motion.div key={a.id} className="card appt-card" layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
-        <img className="avatar lg" src={d.image} alt={d.name} />
+      <motion.div key={a.id} className="card appt-card" layout={!reduceMotion} initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}>
+        <Img className="avatar lg" src={d.image} alt={d.name} />
         <div className="appt-info">
           <h3>{d.name} <span className="muted" style={{ fontWeight: 500, fontSize: ".92rem" }}>· {d.specialty}</span></h3>
           <p className="muted">{a.service}</p>
@@ -217,7 +219,7 @@ export default function PatientDashboard() {
         <Link className="dash-link" to="/"><ArrowLeft size={19} /> Back to website</Link>
         <Link className="dash-link" to="/book"><Plus size={19} /> Book appointment</Link>
         <div className="side-user">
-          <img className="avatar" src={PATIENT.image} alt={PATIENT.name} />
+          <Img className="avatar" src={PATIENT.image} alt={PATIENT.name} />
           <div><strong>{PATIENT.name}</strong><span>{PATIENT.plan}<br />ID {PATIENT.id}</span></div>
         </div>
       </aside>
@@ -242,7 +244,7 @@ export default function PatientDashboard() {
             {next ? (
               <section className="hero-appt">
                 <div className="hero-appt-in">
-                  <img className="doc" src={doc(next.doctor).image} alt={doc(next.doctor).name} />
+                  <Img className="doc" src={doc(next.doctor).image} alt={doc(next.doctor).name} />
                   <div>
                     <span className="chip">Next appointment</span>
                     <h2>{doc(next.doctor).name} · {next.service}</h2>
@@ -280,7 +282,7 @@ export default function PatientDashboard() {
                   <div className="panel-head"><h2 className="h3">Recent visits</h2><button className="btn btn-ghost sm" onClick={() => { setApptTab("Completed"); go("appointments"); }}>History</button></div>
                   {appts.filter((a) => a.status === "Completed").map((a) => (
                     <div className="list-row" key={a.id}>
-                      <img className="avatar sm" src={doc(a.doctor).image} alt={doc(a.doctor).name} />
+                      <Img className="avatar sm" src={doc(a.doctor).image} alt={doc(a.doctor).name} />
                       <div style={{ flex: 1, minWidth: 0 }}><strong>{a.service}</strong><br /><span className="muted">{doc(a.doctor).name} · {a.date}</span></div>
                       <span className="stars">{[1, 2, 3, 4, 5].map((s) => <Star key={s} size={14} fill="currentColor" />)}</span>
                       <StatusBadge status={a.status} />
@@ -408,7 +410,7 @@ export default function PatientDashboard() {
                   <span className="badge teal"><Video size={13} /> Online</span>
                 </div>
                 <div className="list-row" style={{ borderBottom: "none", paddingTop: 0 }}>
-                  <img className="avatar lg" src={doc("mei-lin-chen").image} alt="Dr. Mei-Lin Chen" />
+                  <Img className="avatar lg" src={doc("mei-lin-chen").image} alt="Dr. Mei-Lin Chen" />
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <strong>Dr. Mei-Lin Chen · Dermatology follow-up</strong>
                     <p className="muted">Mon, 29 Dec 2026 at 4:30 PM · 20 minutes · Secure video</p>
@@ -417,10 +419,10 @@ export default function PatientDashboard() {
                 </div>
                 {inCall && (
                   <div className="video-stage" style={{ marginTop: 14 }}>
-                    <img src="/images/telemedicine-doctor.jpg" alt="Dr. Mei-Lin Chen on video call" />
+                    <Img src="/images/telemedicine-doctor.jpg" alt="Dr. Mei-Lin Chen on video call" sizes="(max-width: 980px) 92vw, 780px" />
                     <span className="video-live"><i /> Live demo · 04:12</span>
                     <div className="video-pip">
-                      {camOn ? <img src="/images/telemedicine-patient.jpg" alt="You, Emma Wilson" /> : <div style={{ height: "100%", display: "grid", placeItems: "center", background: "#123C40", color: "#fff" }}><VideoOff size={26} /></div>}
+                      {camOn ? <Img src="/images/telemedicine-patient.jpg" alt="You, Emma Wilson" sizes="200px" /> : <div style={{ height: "100%", display: "grid", placeItems: "center", background: "#123C40", color: "#fff" }}><VideoOff size={26} /></div>}
                     </div>
                     <span className="video-tag glass">Dr. Mei-Lin Chen</span>
                     <div className="video-bar">
@@ -529,8 +531,8 @@ export default function PatientDashboard() {
         {view === "profile" && (
           <div className="two-col">
             <section className="card panel">
-              <div className="profile-hero">
-                <img className="avatar lg" src={PATIENT.image} alt={PATIENT.name} />
+              <div className="dash-profile-hero">
+                <Img className="avatar lg" src={PATIENT.image} alt={PATIENT.name} />
                 <div><h2 className="h3">{profile.name}</h2><p className="muted">{PATIENT.plan} · Patient ID {PATIENT.id}</p></div>
                 <button className="btn btn-ghost sm" style={{ marginLeft: "auto" }} onClick={() => showToast("Photo upload opens your device gallery in the live portal.")}>Change photo</button>
               </div>

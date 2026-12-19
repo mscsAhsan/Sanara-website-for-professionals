@@ -8,7 +8,7 @@ import {
 import { DOCTORS } from "../data";
 import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
-import "../styles/interactive.css";
+import Img from "../components/Img";
 
 const nowTime = () =>
   new Date().toLocaleTimeString("en-GB", { hour: "numeric", minute: "2-digit" });
@@ -105,7 +105,7 @@ export default function Consultation() {
               </div>
             </Reveal>
             <Reveal delay={0.12}>
-              <img className="split-img" src="/images/telemedicine-doctor.jpg" alt="Sanara doctor on a video consultation" />
+              <Img className="split-img" sizes="(max-width: 980px) 92vw, 580px" src="/images/telemedicine-doctor.jpg" alt="Sanara doctor on a video consultation" />
             </Reveal>
           </div>
         </div>
@@ -125,7 +125,7 @@ export default function Consultation() {
                 <Reveal key={d.slug} delay={(i % 3) * 0.08}>
                   <article className="card avail-card">
                     <div className="avail-top">
-                      <img className="avatar lg" src={d.image} alt={d.name} loading="lazy" />
+                      <Img className="avatar lg" src={d.image} alt={d.name} loading="lazy" />
                       <div className="who">
                         <h3 className="h3" style={{ fontSize: "1.12rem" }}>{d.name}</h3>
                         <p className="muted" style={{ fontSize: ".92rem" }}>{d.specialty}</p>
@@ -163,7 +163,7 @@ export default function Consultation() {
           <div className="consult-grid">
             <Reveal>
               <div className="video-stage">
-                <img src="/images/telemedicine-doctor.jpg" alt="Dr. Amara Khan on a video call" />
+                <Img src="/images/telemedicine-doctor.jpg" alt="Dr. Amara Khan on a video call" sizes="(max-width: 980px) 92vw, 780px" />
                 {!inCall && (
                   <div className="video-ended">
                     <div>
@@ -179,7 +179,7 @@ export default function Consultation() {
                 )}
                 <span className="video-tag glass">Dr. Amara Khan - Family Medicine</span>
                 <div className="video-pip">
-                  <img src="/images/telemedicine-patient.jpg" alt="You, on camera" />
+                  <Img src="/images/telemedicine-patient.jpg" alt="You, on camera" sizes="200px" />
                   {!cam && (
                     <div className="video-ended" style={{ fontSize: ".85rem", fontWeight: 700 }}>
                       Camera off
@@ -263,7 +263,7 @@ export default function Consultation() {
                   {thread.map((m, i) => (
                     <div key={i} className={`msg-row ${m.from === "me" ? "me" : ""}`}>
                       {m.from !== "me" && (
-                        <img className="avatar sm" src="/images/doctor-female-1.jpg" alt="Dr. Amara Khan" />
+                        <Img className="avatar sm" src="/images/doctor-female-1.jpg" alt="Dr. Amara Khan" />
                       )}
                       <div className="msg-bubble">
                         {m.text}

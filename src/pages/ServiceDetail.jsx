@@ -8,6 +8,7 @@ import {
 import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
 import { DOCTORS, SERVICES } from "../data";
+import Img from "../components/Img";
 
 const ICONS = { Stethoscope, Sparkles, Sun, Baby, HeartPulse, Activity, Flower2, Eye, Brain, Bone };
 
@@ -109,8 +110,9 @@ export default function ServiceDetail() {
             </div>
           </Reveal>
           <Reveal delay={0.12}>
-            <img
+            <Img
               className="svc-hero-img"
+              sizes="(max-width: 980px) 92vw, 560px"
               src={service.image}
               alt={`${service.name} care at the Sanara clinic`}
               loading="lazy"
@@ -136,7 +138,7 @@ export default function ServiceDetail() {
               <Reveal className="detail-block">
                 <h2 className="h3">Results at Sanara</h2>
                 <article className="card results-banner">
-                  <img src={result.image} alt={result.alt} loading="lazy" />
+                  <Img src={result.image} alt={result.alt} loading="lazy" />
                   <div className="rc-body">
                     <h3 className="h3" style={{ marginBottom: 8 }}>{result.title}</h3>
                     <p className="muted">{result.text}</p>
@@ -206,7 +208,7 @@ export default function ServiceDetail() {
                 <Reveal key={d.slug} delay={i * 0.08}>
                   <article className="card doc-card" style={{ height: "100%" }}>
                     <div className="doc-card-img">
-                      <img src={d.image} alt={`Portrait of ${d.name}, ${d.specialty} specialist`} loading="lazy" />
+                      <Img src={d.image} alt={`Portrait of ${d.name}, ${d.specialty} specialist`} loading="lazy" />
                       <span className={`badge doc-avail ${d.availability.includes("today") ? "green" : "amber"}`}>
                         {d.availability}
                       </span>
@@ -251,7 +253,7 @@ export default function ServiceDetail() {
                 <Reveal key={s.slug} delay={i * 0.08}>
                   <article className="card svc-card" style={{ height: "100%" }}>
                     <div className="svc-card-img">
-                      <img src={s.image} alt={`${s.name} treatment room at Sanara clinic`} loading="lazy" />
+                      <Img src={s.image} alt={`${s.name} treatment room at Sanara clinic`} loading="lazy" />
                       <span className="svc-ic glass"><RelIcon size={23} /></span>
                     </div>
                     <div className="svc-card-body">

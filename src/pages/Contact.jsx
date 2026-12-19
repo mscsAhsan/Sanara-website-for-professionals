@@ -7,7 +7,7 @@ import {
 import { BRAND } from "../config";
 import Reveal from "../components/Reveal";
 import SectionHead from "../components/SectionHead";
-import "../styles/interactive.css";
+import Img from "../components/Img";
 
 const TOPICS = [
   "General question",
@@ -139,8 +139,9 @@ export default function Contact() {
 
           <div className="contact-split">
             <Reveal>
-              <img
+              <Img
                 className="contact-img"
+                sizes="(max-width: 980px) 92vw, 600px"
                 src="/images/facility-exterior.jpg"
                 alt="Sanara clinic building at City Center"
                 loading="lazy"

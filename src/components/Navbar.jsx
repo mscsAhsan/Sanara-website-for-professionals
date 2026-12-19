@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, Phone, CalendarCheck } from "lucide-react";
 import Logo from "./Logo";
 import { BRAND } from "../config";
@@ -14,6 +13,8 @@ const links = [
   { to: "/contact", label: "Contact" },
 ];
 
+// CSS animations only (nav-in / menu-in / mm-in in index.css): keeps
+// framer-motion out of the initial bundle so first paint stays light.
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
@@ -25,7 +26,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.div className="nav-wrap" initial={{ y: -70, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
+      <div className="nav-wrap">
         <header className="nav">
           <Logo />
           <nav className="nav-links" aria-label="Main">
@@ -40,27 +41,25 @@ export default function Navbar() {
             <Link to="/patient" className="btn btn-ghost sm">Patient Portal</Link>
             <Link to="/book" className="btn btn-primary sm"><CalendarCheck size={17} /> Book Appointment</Link>
           </div>
-          <button className="burger" onClick={() => setOpen((o) => !o)} aria-label="Menu">
+          <button className="burger" onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open}>
             {open ? <X size={26} /> : <Menu size={26} />}
           </button>
         </header>
-      </motion.div>
-      <AnimatePresence>
-        {open && (
-          <motion.div className="mobile-menu" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            {links.map((l, i) => (
-              <motion.div key={l.to} initial={{ x: -34, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.06 * i }}>
-                <Link to={l.to} className="mm-link">{l.label}</Link>
-              </motion.div>
-            ))}
-            <motion.div initial={{ x: -34, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: 0.4 }} style={{ display: "grid", gap: 12, marginTop: 18, width: "min(320px, 86vw)" }}>
-              <Link to="/book" className="btn btn-primary block"><CalendarCheck size={18} /> Book Appointment</Link>
-              <Link to="/patient" className="btn btn-ghost block">Patient Portal</Link>
-              <a href={BRAND.phoneHref} className="btn btn-ghost block"><Phone size={17} /> {BRAND.phone}</a>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </div>
+      {open && (
+        <div className="mobile-menu">
+          {links.map((l, i) => (
+            <div key={l.to} className="mm-item" style={{ animationDelay: `${0.06 * i}s` }}>
+              <Link to={l.to} className="mm-link">{l.label}</Link>
+            </div>
+          ))}
+          <div className="mm-item" style={{ display: "grid", gap: 12, marginTop: 18, width: "min(320px, 86vw)", animationDelay: "0.4s" }}>
+            <Link to="/book" className="btn btn-primary block"><CalendarCheck size={18} /> Book Appointment</Link>
+            <Link to="/patient" className="btn btn-ghost block">Patient Portal</Link>
+            <a href={BRAND.phoneHref} className="btn btn-ghost block"><Phone size={17} /> {BRAND.phone}</a>
+          </div>
+        </div>
+      )}
     </>
   );
 }

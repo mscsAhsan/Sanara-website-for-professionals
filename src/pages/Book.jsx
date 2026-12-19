@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft, ArrowRight, Building2, CalendarCheck, Check, CheckCircle2,
   ChevronRight, Clock, RefreshCw, ShieldCheck, Star, UserRound, Video,
 } from "lucide-react";
 import { DOCTORS, SERVICES, TIME_SLOTS } from "../data";
 import { BRAND } from "../config";
-import "../styles/interactive.css";
+import Img from "../components/Img";
 
 const STEPS = ["Service", "Doctor", "Date", "Time", "Your details", "Visit type", "Review", "Confirm"];
 const TYPES = [
@@ -43,6 +43,7 @@ function slotTaken(dateIso, slot, index) {
 }
 
 export default function Book() {
+  const reduceMotion = useReducedMotion();
   const [params] = useSearchParams();
   const paramDoctor = DOCTORS.find((d) => d.slug === params.get("doctor"));
   const paramService =
@@ -243,14 +244,12 @@ export default function Book() {
                   </div>
                 </div>
               ) : (
-                <AnimatePresence mode="wait">
-                  <motion.div
-                    key={step}
-                    initial={{ opacity: 0, x: 24 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -24 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                  >
+                <motion.div
+                  key={step}
+                  initial={reduceMotion ? { opacity: 0 } : { opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                >
                     {step === 1 && (
                       <>
                         <h2 className="h3">What do you need care for?</h2>
@@ -264,7 +263,7 @@ export default function Book() {
                               onClick={() => pickService(s.slug)}
                               aria-pressed={serviceSlug === s.slug}
                             >
-                              <img className="avatar lg" src={s.image} alt="" loading="lazy" />
+                              <Img className="avatar lg" src={s.image} alt="" loading="lazy" />
                               <span className="pick-main">
                                 <span className="pick-title">{s.name}</span>
                                 <span className="pick-sub">{s.tagline} - {s.duration}</span>
@@ -292,7 +291,7 @@ export default function Book() {
                               onClick={() => pickDoctor(d.slug)}
                               aria-pressed={doctorSlug === d.slug}
                             >
-                              <img className="avatar lg" src={d.image} alt={d.name} loading="lazy" />
+                              <Img className="avatar lg" src={d.image} alt={d.name} loading="lazy" />
                               <span className="pick-main">
                                 <span className="pick-title">{d.name}</span>
                                 <span className="pick-sub">{d.specialty} - {d.experience} yrs experience</span>
@@ -509,13 +508,12 @@ export default function Book() {
                         </button>
                       )}
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                </motion.div>
               )}
             </div>
 
             <aside className="card summary-card" aria-label="Booking summary">
-              <img className="summary-img" src="/images/booking-desk.jpg" alt="Sanara reception desk" loading="lazy" />
+              <Img className="summary-img" src="/images/booking-desk.jpg" alt="Sanara reception desk" sizes="(max-width: 980px) 92vw, 400px" />
               <h3 className="h3">Your visit</h3>
               <p className="muted" style={{ fontSize: ".92rem", marginBottom: 10 }}>
                 {BRAND.address} - {BRAND.hours}

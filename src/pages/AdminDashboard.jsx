@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import {
   ArrowLeft, Bell, CalendarDays, Check, CheckCheck, CheckCircle2, CreditCard,
   DollarSign, Download, FileText, Globe, LayoutDashboard, Menu, MessageCircle,
@@ -10,6 +10,7 @@ import {
 import { DOCTORS, SERVICES, TESTIMONIALS } from "../data";
 import { BRAND } from "../config";
 import Logo from "../components/Logo";
+import Img from "../components/Img";
 
 const NAV = [
   { id: "overview", label: "Overview", icon: LayoutDashboard },
@@ -101,10 +102,11 @@ const initials = (name) => name.split(" ").map((w) => w[0]).slice(0, 2).join("")
 const money = (n) => `$${n.toLocaleString()}`;
 
 function Toast({ toast }) {
+  const reduceMotion = useReducedMotion();
   return (
     <AnimatePresence>
       {toast && (
-        <motion.div className="toast" role="status" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 10 }}>
+        <motion.div className="toast" role="status" initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}>
           <CheckCircle2 size={20} /><span>{toast}</span>
         </motion.div>
       )}
@@ -119,11 +121,12 @@ function StatusBadge({ status }) {
 }
 function Avatar({ patient, size = "" }) {
   return patient.image
-    ? <img className={`avatar ${size}`} src={patient.image} alt={patient.name} />
+    ? <Img className={`avatar ${size}`} src={patient.image} alt={patient.name} />
     : <span className="initials" aria-hidden="true">{initials(patient.name)}</span>;
 }
 
 export default function AdminDashboard() {
+  const reduceMotion = useReducedMotion();
   const [view, setView] = useState("overview");
   const [sideOpen, setSideOpen] = useState(false);
   const [toast, setToast] = useState("");
@@ -261,7 +264,7 @@ export default function AdminDashboard() {
         <Link className="dash-link" to="/"><ArrowLeft size={19} /> Back to website</Link>
         <Link className="dash-link" to="/patient"><Users size={19} /> Patient portal</Link>
         <div className="side-user">
-          <img className="avatar" src={DOCTORS[0].image} alt="Dr. Amara Khan" />
+          <Img className="avatar" src={DOCTORS[0].image} alt="Dr. Amara Khan" />
           <div><strong>Dr. Amara Khan</strong><span>Clinic director<br />Family Medicine</span></div>
         </div>
       </aside>
@@ -294,7 +297,7 @@ export default function AdminDashboard() {
                 { icon: DollarSign, label: "December revenue", value: "$92,400", delta: "+16% vs November", down: false },
                 { icon: Star, label: "Patient satisfaction", value: "98%", delta: "2,400+ verified reviews", down: false },
               ].map((s, i) => (
-                <motion.div key={s.label} className="card stat-card" initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }}>
+                <motion.div key={s.label} className="card stat-card" initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : i * 0.07 }}>
                   <div className="top"><span className="lbl">{s.label}</span><span className="icon-tile" style={{ width: 44, height: 44, borderRadius: 14 }}><s.icon size={20} /></span></div>
                   <p className="num">{s.value}</p>
                   <p className={`delta ${s.down ? "down" : ""}`}><TrendingUp size={14} style={{ verticalAlign: -2 }} /> {s.delta}</p>
@@ -440,7 +443,7 @@ export default function AdminDashboard() {
               {filteredPatients.length === 0 && <div className="empty" style={{ marginTop: 16 }}><strong>No patients found</strong>Try a different search.</div>}
             </section>
             <section className="card panel">
-              <div className="profile-hero">
+              <div className="dash-profile-hero">
                 <Avatar patient={selectedPatient} size="lg" />
                 <div><h2 className="h3">{selectedPatient.name}</h2><p className="muted">{selectedPatient.age} yrs · {selectedPatient.gender} · {selectedPatient.plan}</p></div>
                 <span className="badge green" style={{ marginLeft: "auto" }}>Active</span>
@@ -532,7 +535,7 @@ export default function AdminDashboard() {
                 <div className="panel-head"><h2 className="h3">Doctor availability today</h2></div>
                 {DOCTORS.map((d) => (
                   <div className="list-row" key={d.slug}>
-                    <img className="avatar sm" src={d.image} alt={d.name} />
+                    <Img className="avatar sm" src={d.image} alt={d.name} />
                     <div style={{ flex: 1, minWidth: 0 }}><strong>{d.name}</strong><br /><span className="muted">{d.specialty} · {d.times[0]}</span></div>
                     <span className={`badge ${d.availability.includes("today") ? "green" : "amber"}`}>{d.availability}</span>
                   </div>
@@ -552,7 +555,7 @@ export default function AdminDashboard() {
                   <tbody>
                     {services.map((s) => (
                       <tr key={s.slug}>
-                        <td><div className="patient-cell"><img className="avatar" style={{ borderRadius: 14 }} src={s.image} alt={s.name} /><div><strong>{s.name}</strong><span>{s.tagline}</span></div></div></td>
+                        <td><div className="patient-cell"><Img className="avatar" style={{ borderRadius: 14 }} src={s.image} alt={s.name} /><div><strong>{s.name}</strong><span>{s.tagline}</span></div></div></td>
                         <td><strong>${s.price}</strong></td><td>{s.duration}</td>
                         <td><div className="row-actions">
                           <button className="icon-btn" title="Edit" aria-label={`Edit ${s.name}`} onClick={() => { setEditingSlug(s.slug); setServiceForm({ name: s.name, tagline: s.tagline, price: String(s.price), duration: s.duration }); }}>
@@ -669,7 +672,7 @@ export default function AdminDashboard() {
             <div className="conv-list">
               {convs.map((c) => (
                 <button key={c.id} className={`conv ${activeConv === c.id ? "on" : ""}`} onClick={() => openConv(c.id)}>
-                  {c.image ? <img className="avatar" src={c.image} alt={c.name} /> : <span className="initials">{initials(c.name)}</span>}
+                  {c.image ? <Img className="avatar" src={c.image} alt={c.name} /> : <span className="initials">{initials(c.name)}</span>}
                   <span className="grow">
                     <strong>{c.name}</strong>
                     <p>{c.messages[c.messages.length - 1].text}</p>
@@ -684,7 +687,7 @@ export default function AdminDashboard() {
             </div>
             <div className="thread">
               <div className="thread-head">
-                {conv.image ? <img className="avatar" src={conv.image} alt={conv.name} /> : <span className="initials">{initials(conv.name)}</span>}
+                {conv.image ? <Img className="avatar" src={conv.image} alt={conv.name} /> : <span className="initials">{initials(conv.name)}</span>}
                 <div style={{ flex: 1, minWidth: 140 }}><strong>{conv.name}</strong><br /><span className="muted" style={{ fontSize: ".86rem" }}>Website live chat · usually replies in minutes</span></div>
                 <label style={{ display: "flex", gap: 8, alignItems: "center", fontWeight: 600, fontSize: ".88rem" }}>Assign to
                   <select className="input" style={{ width: "auto", padding: "9px 12px", borderRadius: 999 }} value={conv.assignee}
@@ -723,7 +726,7 @@ export default function AdminDashboard() {
                 { id: "faq", title: "FAQs", img: "/images/facility-lounge.jpg", field: "faq", text: "Booking, insurance, online consults and privacy answers." },
               ].map((card) => (
                 <section key={card.id} className="card cms-card">
-                  <img src={card.img} alt={card.title} />
+                  <Img src={card.img} alt={card.title} />
                   <h2 className="h3">{card.title}</h2>
                   <p>{card.id === "hero" ? cms.hero : card.text}</p>
                   {card.field && cmsOpen === card.id ? (

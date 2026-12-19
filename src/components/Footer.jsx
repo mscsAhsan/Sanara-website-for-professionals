@@ -3,6 +3,7 @@ import { MapPin, Phone, Mail, Clock, Siren } from "lucide-react";
 import Logo from "./Logo";
 import { BRAND } from "../config";
 import { SERVICES } from "../data";
+import Img from "./Img";
 
 export default function Footer() {
   return (
@@ -29,7 +30,7 @@ export default function Footer() {
             <h4>Popular Services</h4>
             {SERVICES.slice(0, 5).map((s) => (
               <Link key={s.slug} to={`/services/${s.slug}`} className="foot-svc">
-                <img src={s.image} alt={s.name} loading="lazy" /> {s.name}
+                <Img src={s.image} alt={s.name} sizes="48px" /> {s.name}
               </Link>
             ))}
           </div>

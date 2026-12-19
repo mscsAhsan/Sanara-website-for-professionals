@@ -9,17 +9,17 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;overflow-x:hidden;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
-h1,h2,h3,h4{font-family:var(--head);line-height:1.12;letter-spacing:-.02em}
+h1,h2,h3,h4{font-family:var(--head);line-height:1.12;letter-spacing:-.02em;overflow-wrap:break-word}
 .container{width:min(1280px,92vw);margin:0 auto}
 .section{padding:96px 0 40px}
 .section-sm{padding:64px 0 24px}
 .kicker{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
 .kicker::before{content:"";width:26px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--aqua),var(--teal))}
-.h1{font-size:clamp(2.5rem,5.4vw,4.4rem);font-weight:800}
+.h1{font-size:clamp(2.3rem,5.4vw,4.4rem);font-weight:800}
 .h2{font-size:clamp(1.9rem,3.6vw,2.9rem);font-weight:800}
 .h3{font-size:1.3rem;font-weight:700}
 .lead{font-size:1.13rem;color:var(--mut);max-width:640px}
@@ -30,13 +30,13 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.12;letter-spacing:-.02em}
 .sec-head.center .kicker::before{display:none}
 .sec-head p{color:var(--mut);margin-top:14px}
 .page-top{padding-top:150px}
-.glass{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.65);box-shadow:var(--shadow)}
+.glass{background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.65);box-shadow:var(--shadow)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-sm)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:15px 28px;border-radius:999px;font-weight:700;font-size:.98rem;border:1px solid transparent;transition:transform .25s,box-shadow .25s,background .25s}
 .btn:hover{transform:translateY(-2px)}
 .btn-primary{background:linear-gradient(135deg,var(--teal),var(--aqua));color:#fff;box-shadow:0 14px 30px rgba(11,110,107,.28)}
 .btn-primary:hover{box-shadow:0 18px 38px rgba(11,110,107,.36)}
-.btn-ghost{background:rgba(255,255,255,.75);backdrop-filter:blur(10px);border-color:var(--line);color:var(--ink)}
+.btn-ghost{background:rgba(255,255,255,.8);backdrop-filter:blur(8px);border-color:var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--aqua)}
 .btn-dark{background:var(--ink);color:#fff}
 .btn.sm{padding:10px 20px;font-size:.9rem}
@@ -58,7 +58,9 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.12;letter-spacing:-.02em}
 
 /* ---------- floating glass pill nav ---------- */
 .nav-wrap{position:fixed;top:16px;left:0;right:0;z-index:200;padding:0 16px}
-.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(255,255,255,.78);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.7);box-shadow:0 16px 40px rgba(8,79,82,.13)}
+.nav-wrap{animation:nav-in .7s cubic-bezier(.22,1,.36,1) both}
+@keyframes nav-in{from{opacity:0;transform:translateY(-70px)}to{opacity:1;transform:none}}
+.nav{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 12px 10px 22px;border-radius:999px;background:rgba(255,255,255,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.7);box-shadow:0 16px 40px rgba(8,79,82,.13)}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:1.45rem;letter-spacing:-.03em}
 .logo .dot{color:var(--aqua)}
 .logo-mark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--teal),var(--aqua));display:grid;place-items:center;color:#fff;flex:none}
@@ -69,9 +71,13 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.12;letter-spacing:-.02em}
 .nav-cta{display:flex;gap:10px;align-items:center}
 .nav-phone{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;color:var(--teal-dark)}
 .burger{display:none;background:none;border:none;color:var(--ink);padding:8px}
-.mobile-menu{position:fixed;inset:0;z-index:190;background:rgba(252,251,248,.97);backdrop-filter:blur(20px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow-y:auto;padding:90px 24px 40px}
+.mobile-menu{position:fixed;inset:0;z-index:190;background:rgba(252,251,248,.98);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow-y:auto;padding:90px 24px 40px}
 .mm-link{font-family:var(--head);font-size:1.9rem;font-weight:800;padding:4px 0}
 .mm-link:hover{color:var(--teal)}
+.mobile-menu{animation:menu-in .3s ease both}
+@keyframes menu-in{from{opacity:0}to{opacity:1}}
+.mm-item{animation:mm-in .45s cubic-bezier(.22,1,.36,1) both}
+@keyframes mm-in{from{opacity:0;transform:translateX(-34px)}to{opacity:1;transform:none}}
 
 /* ---------- hero ---------- */
 .hero{position:relative;padding:168px 0 70px;overflow:hidden}
@@ -182,7 +188,7 @@ h1,h2,h3,h4{font-family:var(--head);line-height:1.12;letter-spacing:-.02em}
 
 /* ---------- dashboards ---------- */
 .dash{display:grid;grid-template-columns:264px 1fr;min-height:100vh;background:linear-gradient(160deg,#F4FAF7,var(--paper) 40%)}
-.dash-side{position:sticky;top:0;height:100vh;padding:26px 18px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line);background:rgba(255,255,255,.8);backdrop-filter:blur(16px)}
+.dash-side{position:sticky;top:0;height:100vh;padding:26px 18px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line);background:rgba(255,255,255,.88);backdrop-filter:blur(12px)}
 .dash-side .logo{padding:4px 10px 22px}
 .dash-link{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;font-weight:600;color:var(--mut);border:none;background:none;text-align:left;width:100%;font-size:.96rem;position:relative}
 .dash-link:hover{background:rgba(205,239,228,.5);color:var(--teal-dark)}
@@ -236,7 +242,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.94rem;min-width:640px}
 .fab.ai{background:linear-gradient(135deg,var(--teal),var(--aqua))}
 .fab.live{background:linear-gradient(135deg,var(--amber),var(--coral))}
 .fab .unread{position:absolute;top:-4px;right:-4px;background:#D64545;color:#fff;font-size:.7rem;font-weight:800;border-radius:999px;padding:2px 7px;border:2px solid #fff}
-.chat-panel{position:fixed;right:22px;bottom:100px;z-index:301;width:384px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 130px);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.8);box-shadow:0 34px 80px rgba(8,79,82,.28)}
+.chat-panel{position:fixed;right:22px;bottom:100px;z-index:301;width:384px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 130px);border-radius:26px;display:flex;flex-direction:column;overflow:hidden;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.8);box-shadow:0 34px 80px rgba(8,79,82,.28)}
 .chat-head{padding:18px 20px;background:linear-gradient(130deg,var(--teal-dark),var(--teal));color:#fff;display:flex;gap:13px;align-items:center}
 .chat-body{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(180deg,rgba(205,239,228,.35),rgba(252,251,248,.6))}
 .bubble{max-width:82%;padding:12px 16px;border-radius:18px;font-size:.94rem;line-height:1.5}
@@ -277,6 +283,13 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.94rem;min-width:640px}
 .notfound{text-align:center;padding:190px 0 110px}
 .notfound .big{font-family:var(--head);font-size:clamp(5rem,14vw,9rem);font-weight:800;line-height:1}
 
+/* ---------- page transition ---------- */
+/* Mount-only fade/slide keyed by route in App.jsx. CSS animations always
+   complete, so page content can never be left invisible after navigation. */
+.page-enter{animation:page-in .32s cubic-bezier(.22,1,.36,1) both}
+@keyframes page-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page-loading{min-height:70vh}
+
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
   .grid-4{grid-template-columns:repeat(2,1fr)}
@@ -287,6 +300,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.94rem;min-width:640px}
 }
 @media (max-width:980px){
   .hero-grid,.split,.book-grid{grid-template-columns:1fr}
+  .hero-grid{gap:40px}
+  .split{gap:36px}
   .grid-3{grid-template-columns:repeat(2,1fr)}
   .stats-bar{grid-template-columns:repeat(2,1fr)}
   .summary-card{position:static}
@@ -299,6 +314,14 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.94rem;min-width:640px}
 @media (max-width:760px){
   .nav-links,.nav-cta{display:none}
   .burger{display:block}
+  /* Backdrop blur is the biggest mobile scroll-lag source: swap glass for
+     near-solid surfaces, same look, no GPU cost. */
+  .glass,.btn-ghost,.nav,.chat-panel,.dash-side{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .glass{background:rgba(255,255,255,.93)}
+  .btn-ghost{background:rgba(255,255,255,.92)}
+  .nav{background:rgba(255,255,255,.95)}
+  .chat-panel{background:#fff}
+  .dash-side{background:rgba(255,255,255,.98)}
 }
 @media (max-width:620px){
   .section{padding:60px 0 24px}
@@ -325,11 +348,44 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.94rem;min-width:640px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+  .marquee-track,.typing i{animation:none!important}
 }
 
-/* ========== MOBILE OVERRIDES (must stay last: these beat later base rules) ========== */
+/* ========== MOBILE OVERRIDES (end of file: these beat the base rules above;
+   page-layer files carry their own mobile blocks for their selectors) ========== */
 @media (max-width:620px){
   .chat-panel{width:calc(100vw - 24px)}
   .dash-main{padding:22px 14px 56px}
   .stat-grid{grid-template-columns:1fr}
+  /* 16px inputs stop iOS Safari auto-zooming on focus */
+  .input,select.input,textarea.input,.chat-input input,.search-box input{font-size:16px}
+  /* comfortable tap targets */
+  .icon-btn{width:40px;height:40px}
+  .burger{padding:10px}
+  .btn.sm{padding:12px 20px}
+  .tab{padding:12px 20px}
+  .mm-link{padding:8px 0}
+  .suggest button{padding:10px 16px}
+  .foot-grid a{padding:10px 0}
+  .slot{padding:13px 0}
+  /* tighter rhythm on small screens */
+  .sec-head{margin-bottom:32px}
+  .hero-grid{gap:34px}
+  .testi-card{padding:24px}
+  .feature-card{padding:22px}
+  .info-card{padding:22px}
+  .notfound{padding:150px 0 84px}
+  .map-box{min-height:300px}
+  /* stats must fit two-across at 320px */
+  .stats-bar{gap:18px}
+  .stat .num{font-size:1.65rem}
+  /* booking pick cards: smaller avatar so title + fee never squeeze out */
+  .pick{padding:14px;gap:10px}
+  .pick .avatar{width:50px;height:50px}
+  /* gallery captions stay inside their figure */
+  .gallery-grid figcaption{left:8px;right:8px;bottom:8px;padding:6px 10px;font-size:.76rem;text-align:center}
+  .kicker{max-width:100%;flex-wrap:wrap}
+  .summary-row strong{overflow-wrap:anywhere}
+  .table-wrap,.date-strip{-webkit-overflow-scrolling:touch}
 }

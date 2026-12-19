@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { CalendarCheck, Search, SearchX, Star } from "lucide-react";
 import Reveal from "../components/Reveal";
 import { DOCTORS } from "../data";
+import Img from "../components/Img";
 
 export default function Doctors() {
   const [query, setQuery] = useState("");
@@ -91,7 +92,7 @@ export default function Doctors() {
               <Reveal key={d.slug} delay={(i % 3) * 0.08}>
                 <article className="card doc-card" style={{ height: "100%" }}>
                   <div className="doc-card-img">
-                    <img
+                    <Img
                       src={d.image}
                       alt={`Portrait of ${d.name}, ${d.specialty} specialist at Sanara`}
                       loading="lazy"
